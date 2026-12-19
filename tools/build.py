@@ -130,14 +130,13 @@ def build_publications():
 # --------------------------------------------------------------------- patents
 def build_patents():
     d = json.load(open(os.path.join(DATA, "patents.json"), encoding="utf-8"))
-    ps = sorted(d["patents"], key=lambda p: p["filing_date"], reverse=True)
+    ps = sorted(d["patents"], key=lambda x: x["filing_date"], reverse=True)
     out = ['<h1>Patents</h1>\n<section class="section">\n'
-           '  <p class="section-intro">Chinese invention patents listing Xulin Hu as an inventor. '
-           'Source: Google Patents (inventor search), verified %s.</p>\n'
-           '  <div class="grid-2">\n' % d.get("verified", "2026-12")
-           ]
-    for p in ps:
-        granted = "Granted" in p.get("status", "")
+           '  <p class="section-intro">Chinese invention patents listing Xulin Hu as an '
+           'inventor. Source: Google Patents (inventor search), verified %s.</p>\n'
+           '  <div class="grid-2">\n' % d.get("verified", "2026-12")]
+    for x in ps:
+        granted = "Granted" in x.get("status", "")
         out.append(
             '    <article class="card project-card">\n'
             '      <div class="project-meta">\n'
@@ -145,20 +144,105 @@ def build_patents():
             '        <span class="badge">%s</span>\n'
             '      </div>\n'
             '      <h4>%s</h4>\n'
-            '      <p class="muted">%s</p>\n'
             '      <p><strong>%s</strong></p>\n'
             '      <p class="muted">Inventors: %s</p>\n'
             '      <p class="muted">Filed %s &middot; Published %s%s</p>\n'
             '    </article>\n'
-            % (p["number"], "Granted" if granted else "Application",
-               esc(p["title_en"]), esc(p["title_zh"]), esc(p["assignee"]),
-               esc("、".join(p["inventors"])), p["filing_date"], p["publication_date"],
-               (" &middot; Granted " + p["grant_date"]) if p.get("grant_date") else "")
+            % (x["number"], "Granted" if granted else "Application",
+               esc(x.get("title_en") or ""), esc(x.get("assignee_en") or x.get("assignee") or ""),
+               esc(", ".join(x.get("inventors_en") or [])),
+               x["filing_date"], x["publication_date"],
+               (" &middot; Granted " + x["grant_date"]) if x.get("grant_date") else "")
         )
     out.append('  </div>\n</section>\n\n'
                '<p class="notice">%s</p>\n' % esc(d.get("note", "")))
     return page("Patents | Xulin Hu", "patents.html", "".join(out),
                 "Patents of Xulin Hu, Chengdu University.")
+
+
+# -------------------------------------------------------------------- honors
+def _award_cards(awards):
+    out = []
+    for a in awards:
+        out.append('    <article class="card project-card">\n      <div class="project-meta">\n')
+        for m in (a.get("year"), a.get("role_en")):
+            if m and m != "\u2014":
+                out.append('        <span class="badge">%s</span>\n' % esc(m))
+        out.append('      </div>\n      <h4>%s</h4>\n' % esc(a.get("title_en") or ""))
+        if a.get("work_en"):
+            out.append('      <p>%s</p>\n' % esc(a["work_en"]))
+        if a.get("members_en"):
+            out.append('      <p class="muted">Team: %s</p>\n' % esc(", ".join(a["members_en"])))
+        if a.get("note"):
+            out.append('      <p class="muted">%s</p>\n' % esc(a["note"]))
+        out.append('    </article>\n')
+    return out
+
+
+def build_honors():
+    d = json.load(open(os.path.join(DATA, "honors.json"), encoding="utf-8"))
+    out = ['<h1>Honors &amp; Service</h1>\n']
+
+    # His own awards and awards won by teams he supervised are different things and must
+    # never share a list -- a reader cannot tell them apart otherwise.
+    own = [a for a in d.get("awards", []) if a.get("category") == "own"]
+    student = [a for a in d.get("awards", []) if a.get("category") != "own"]
+    if own:
+        out.append('<section class="section">\n  <h2>Awards &amp; Honors</h2>\n'
+                   '  <div class="grid-2">\n')
+        out += _award_cards(own)
+        out.append('  </div>\n</section>\n')
+    if student:
+        out.append('<section class="section">\n  <h2>Awards Won by Supervised Student Teams</h2>\n'
+                   '  <p class="section-intro">Competitions and programmes in which Xulin Hu '
+                   'served as supervising instructor.</p>\n  <div class="grid-2">\n')
+        out += _award_cards(student)
+        out.append('  </div>\n</section>\n')
+
+    out.append('<section class="section">\n  <h2>Editorial Roles</h2>\n'
+               '  <p class="section-intro">Editorial and early-career editorial board service.</p>\n'
+               '  <div class="card panel">\n    <ul class="list-clean">\n')
+    for e in d["editorial"]:
+        out.append('      <li><strong>%s</strong> &middot; %s</li>\n'
+                   % (esc(e["journal"]), esc(e.get("role_en") or e.get("role") or "")))
+    out.append('    </ul>\n  </div>\n</section>\n')
+
+    out.append('<section class="section">\n  <h2>Professional Service</h2>\n'
+               '  <p class="section-intro">Society committees and advisory appointments.</p>\n'
+               '  <div class="card panel">\n    <ul class="list-clean">\n')
+    for s in d["service"]:
+        out.append('      <li><strong>%s</strong> &middot; %s</li>\n'
+                   % (esc(s.get("org_en") or s["org"]), esc(s.get("role_en") or s.get("role") or "")))
+    out.append('    </ul>\n  </div>\n</section>\n')
+
+    if d.get("media"):
+        out.append('<section class="section">\n  <h2>Media Coverage</h2>\n'
+                   '  <p class="section-intro">Press and university news items covering this work.</p>\n'
+                   '  <div class="grid-2">\n')
+        for m in sorted(d["media"], key=lambda x: -int(x.get("year") or 0)):
+            out.append('    <article class="card project-card">\n      <div class="project-meta">\n'
+                       '        <span class="badge">%s</span>\n        <span class="badge">%s</span>\n'
+                       '      </div>\n      <h4>%s</h4>\n'
+                       '      <p><a href="%s">Read the item</a></p>\n    </article>\n'
+                       % (esc(m.get("year") or ""), esc(m.get("outlet_en") or m.get("outlet") or ""),
+                          esc(m.get("title_en") or ""), esc(m.get("url") or "#")))
+        out.append('  </div>\n</section>\n')
+
+    if d.get("talks"):
+        out.append('<section class="section">\n  <h2>Invited Talks</h2>\n'
+                   '  <div class="card panel">\n    <ul class="list-clean">\n')
+        for tk in d["talks"]:
+            out.append('      <li><strong>%s</strong> &middot; %s%s</li>\n'
+                       % (esc(tk.get("title_en") or ""), esc(tk.get("venue") or ""),
+                          (" &mdash; " + esc(tk.get("year") or "")) if tk.get("year") else ""))
+        out.append('    </ul>\n  </div>\n</section>\n')
+
+    t = d["training"]
+    out.append('<section class="section">\n  <h2>Student Training</h2>\n'
+               '  <div class="card panel">\n    <p>%s</p>\n  </div>\n</section>\n' % esc(t["en"]))
+
+    return page("Honors & Service | Xulin Hu", "honors.html", "".join(out),
+                "Honors, editorial roles and professional service of Xulin Hu.")
 
 
 # -------------------------------------------------------------------- projects
@@ -178,83 +262,6 @@ def build_projects():
     out.append('  </div>\n</section>\n')
     return page("Projects | Xulin Hu", "projects.html", "".join(out),
                 "Funded projects of Xulin Hu, Chengdu University.")
-
-
-# ---------------------------------------------------------------------- honors
-def build_honors():
-    d = json.load(open(os.path.join(DATA, "honors.json"), encoding="utf-8"))
-    out = ['<h1>Honors &amp; Service</h1>\n']
-
-    out.append('<section class="section">\n  <h2>Awards &amp; Honors</h2>\n'
-               '  <p class="section-intro">Awards earned by student teams under his supervision, '
-               'and honours held.</p>\n  <div class="grid-2">\n')
-    for a in d["awards"]:
-        meta = [a.get("year"), a.get("role")]
-        out.append('    <article class="card project-card">\n      <div class="project-meta">\n')
-        for m in meta:
-            if m and m != "—":
-                out.append('        <span class="badge">%s</span>\n' % esc(m))
-        out.append('      </div>\n      <h4>%s</h4>\n' % esc(a["title_en"]))
-        out.append('      <p class="muted">%s</p>\n' % esc(a["title_zh"]))
-        if a.get("work"):
-            out.append('      <p>%s</p>\n' % esc(a["work"]))
-        if a.get("members"):
-            out.append('      <p class="muted">Members: %s</p>\n' % esc("、".join(a["members"])))
-        if a.get("note"):
-            out.append('      <p class="muted">%s</p>\n' % esc(a["note"]))
-        out.append('    </article>\n')
-    out.append('  </div>\n</section>\n')
-
-    out.append('<section class="section">\n  <h2>Editorial Roles</h2>\n'
-               '  <p class="section-intro">Editorial and early-career editorial board service.</p>\n'
-               '  <div class="card panel">\n    <ul class="list-clean">\n')
-    for e in d["editorial"]:
-        note = (" &mdash; " + esc(e["note"])) if e.get("note") else ""
-        out.append('      <li><strong>%s</strong> &middot; %s%s</li>\n'
-                   % (esc(e["journal"]), esc(e["role"]), note))
-    out.append('    </ul>\n  </div>\n</section>\n')
-
-    out.append('<section class="section">\n  <h2>Professional Service</h2>\n'
-               '  <p class="section-intro">Society committees and advisory appointments.</p>\n'
-               '  <div class="card panel">\n    <ul class="list-clean">\n')
-    for s in d["service"]:
-        line = '      <li><strong>%s</strong> &middot; %s' % (esc(s["org_en"] or s["org"]), esc(s["role"]))
-        line += ' <span class="muted">(%s)</span>' % esc(s["org"]) if s.get("org_en") else ''
-        line += '</li>\n'
-        out.append(line)
-    out.append('    </ul>\n  </div>\n</section>\n')
-
-    if d.get("media"):
-        out.append('<section class="section">\n  <h2>Media Coverage</h2>\n'
-                   '  <p class="section-intro">Press and university news items covering this work.</p>\n'
-                   '  <div class="grid-2">\n')
-        for m in sorted(d["media"], key=lambda x: -int(x.get("year") or 0)):
-            out.append('    <article class="card project-card">\n      <div class="project-meta">\n'
-                       '        <span class="badge">%s</span>\n        <span class="badge">%s</span>\n'
-                       '      </div>\n      <h4>%s</h4>\n      <p class="muted">%s</p>\n'
-                       '      <p><a href="%s">%s</a></p>\n    </article>\n'
-                       % (esc(m.get("year") or ""), esc(m.get("outlet") or ""),
-                          esc(m.get("title_en") or ""), esc(m.get("title_zh") or ""),
-                          esc(m.get("url") or "#"), esc(m.get("outlet") or "link")))
-        out.append('  </div>\n</section>\n')
-
-    if d.get("talks"):
-        out.append('<section class="section">\n  <h2>Invited Talks</h2>\n'
-                   '  <div class="card panel">\n    <ul class="list-clean">\n')
-        for tk in d["talks"]:
-            out.append('      <li><strong>%s</strong> &middot; %s%s</li>\n'
-                       % (esc(tk.get("title_en") or tk.get("title_zh") or ""),
-                          esc(tk.get("venue") or ""),
-                          (" &mdash; " + esc(tk.get("year") or "")) if tk.get("year") else ""))
-        out.append('    </ul>\n  </div>\n</section>\n')
-
-    t = d["training"]
-    out.append('<section class="section">\n  <h2>Student Training</h2>\n'
-               '  <div class="card panel">\n    <p>%s</p>\n    <p class="muted">%s</p>\n'
-               '  </div>\n</section>\n' % (esc(t["zh"]), esc(t["en"])))
-
-    return page("Honors & Service | Xulin Hu", "honors.html", "".join(out),
-                "Honors, editorial roles and professional service of Xulin Hu.")
 
 
 # ------------------------------------------------------------------- nav patch
@@ -319,4 +326,18 @@ if __name__ == "__main__":
     open(os.path.join(ROOT, "projects.html"), "w", encoding="utf-8").write(build_projects())
     print("generated: publications.html, patents.html, honors.html, projects.html")
     print("index.html patched:", patch_index())
+
+    # The site is English-only. Chinese belongs in data/*.json (it is the source of
+    # truth and stays verifiable), never in the rendered pages. Fail loudly if it leaks.
+    cjk = re.compile(r"[\u4e00-\u9fff]")
+    leaks = []
+    for f in ("index.html", "about.html", "research.html", "projects.html",
+              "publications.html", "patents.html", "honors.html", "contact.html"):
+        path = os.path.join(ROOT, f)
+        if not os.path.exists(path):
+            continue
+        found = cjk.findall(open(path, encoding="utf-8").read())
+        if found:
+            leaks.append("%s (%d chars, e.g. %s)" % (f, len(found), "".join(found[:8])))
+    print("CJK leak check:", "clean" if not leaks else "FOUND -> " + "; ".join(leaks))
     print("nav patched in:", ", ".join(patch_nav()))

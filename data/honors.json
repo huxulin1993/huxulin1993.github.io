@@ -16,51 +16,78 @@
     "周吉欣",
     "陈登凯",
     "李静雯"
+   ],
+   "category": "student",
+   "role_en": "Supervising instructor (with Peng Qi)",
+   "members_en": [
+    "Yuling Wang",
+    "Jiayu Liu",
+    "Yixuan Lan",
+    "Kaiwen Yang",
+    "Yingying Chen",
+    "Jixin Zhou",
+    "Dengkai Chen",
+    "Jingwen Li"
    ]
   },
   {
    "year": "2026",
    "title_zh": "2026年成都大学大学生创新训练计划孵化培育项目立项（2项）",
-   "title_en": "2026 Chengdu University Undergraduate Innovation Training Program (2 projects)",
+   "title_en": "Chengdu University Undergraduate Innovation Training Program (2 projects), 2026",
    "work": "《宫育麒祥——可降解支架重启生育微生态》；《基于PLLA-TMC-GA形状记忆支架的4D打印与微创植入》",
-   "role": "指导教师"
+   "role": "指导教师",
+   "category": "student",
+   "role_en": "Supervising instructor",
+   "work_en": "\"Gongyu Qixiang\" — a biodegradable scaffold for restoring the reproductive microecology; \"4D printing and minimally invasive implantation of PLLA-TMC-GA shape-memory scaffolds\""
   },
   {
    "year": "2025",
    "title_zh": "“建行杯”四川省国际大学生创新大赛（2025）铜奖",
    "title_en": "\"CCB Cup\" Sichuan International College Students' Innovation Competition (Sichuan round of CICSIC), 2025 — Bronze Award",
-   "role": "指导教师"
+   "role": "指导教师",
+   "category": "student",
+   "role_en": "Supervising instructor"
   },
   {
    "year": "2025",
    "title_zh": "省级大学生创新训练计划立项",
    "title_en": "Sichuan Provincial Undergraduate Innovation Training Program",
-   "role": "指导教师"
+   "role": "指导教师",
+   "category": "student",
+   "role_en": "Supervising instructor"
   },
   {
    "year": "2024",
    "title_zh": "“建行杯”四川省国际大学生创新大赛（2024）铜奖",
    "title_en": "\"CCB Cup\" Sichuan International College Students' Innovation Competition (Sichuan round of CICSIC), 2024 — Bronze Award",
-   "role": "指导教师"
+   "role": "指导教师",
+   "category": "student",
+   "role_en": "Supervising instructor"
   },
   {
    "year": "2023",
    "title_zh": "国家级大学生创新训练计划立项",
    "title_en": "National Undergraduate Innovation Training Program",
-   "role": "第一指导教师"
+   "role": "第一指导教师",
+   "category": "student",
+   "role_en": "Lead supervising instructor"
   },
   {
    "year": "2024",
    "title_zh": "第十届全国大学生基础医学创新研究暨实验设计论坛 · 国赛铜奖",
    "title_en": "10th National Forum for Undergraduates on Innovative Research and Experimental Design — National Bronze Award",
    "role": "指导教师",
-   "note": "Held at Sun Yat-sen University, 22-25 Aug 2024. The competition has since been renamed the National Medical Innovation Competition for College Students."
+   "note": "Held at Sun Yat-sen University, 22-25 Aug 2024. The competition has since been renamed the National Medical Innovation Competition for College Students.",
+   "category": "student",
+   "role_en": "Supervising instructor"
   },
   {
    "year": "—",
    "title_zh": "第十届全国大学生生命科学竞赛（科学探究类）· 全国一等奖",
    "title_en": "National College Student Life Science Competition (Scientific Exploration) — National First Prize",
-   "role": "指导教师"
+   "role": "指导教师",
+   "category": "student",
+   "role_en": "Supervising instructor"
   }
  ],
  "editorial": [
@@ -115,51 +142,60 @@
    "org": "中国机械工程学会生物制造分会",
    "org_en": "Bio-Manufacturing Engineering Branch, Chinese Mechanical Engineering Society",
    "role": "委员",
-   "note": "Registered branch name is 生物制造工程分会; faculty pages shorten it to 生物制造分会."
+   "note": "Registered branch name is 生物制造工程分会; faculty pages shorten it to 生物制造分会.",
+   "role_en": "Committee Member"
   },
   {
    "org": "中国生物材料协会临床试验研究分会",
    "org_en": "Clinical Trial Research Branch, Chinese Society for Biomaterials (CSBM)",
    "role": "委员",
-   "note": "Registered society name is 中国生物材料学会 (Society), not 协会 (Association)."
+   "note": "Registered society name is 中国生物材料学会 (Society), not 协会 (Association).",
+   "role_en": "Committee Member"
   },
   {
    "org": "中国医药生物技术协会3D打印技术分会",
    "org_en": "3D Printing Technology Branch, China Medicinal Biotechnology Association (CMBA)",
    "role": "委员",
-   "note": "Registered association name is 中国医药生物技术协会 (CMBA)."
+   "note": "Registered association name is 中国医药生物技术协会 (CMBA).",
+   "role_en": "Committee Member"
   },
   {
    "org": "中华医学会组织修复与再生分会（第三届颌面部修复与牙再生学组）",
    "org_en": "Maxillofacial Repair and Dental Regeneration Group (3rd term), Tissue Repair and Regeneration Branch, Chinese Medical Association",
    "role": "委员",
-   "note": "Branch rendered officially as \"Tissue Repair and Regeneration Branch\"."
+   "note": "Branch rendered officially as \"Tissue Repair and Regeneration Branch\".",
+   "role_en": "Committee Member"
   },
   {
    "org": "中国医师协会神经修复学专业委员会（第三届椎间盘功能修复重建学组）",
    "org_en": "Intervertebral Disc Functional Repair and Reconstruction Group (3rd term), Neural Repair Committee, Chinese Medical Doctor Association",
-   "role": "成员"
+   "role": "成员",
+   "role_en": "Member"
   },
   {
    "org": "四川省医师协会骨科科技创新学组",
    "org_en": "Orthopaedics Science and Technology Innovation Group, Sichuan Medical Doctor Association",
    "role": "副组长",
-   "note": "No official English name published; literal rendering."
+   "note": "No official English name published; literal rendering.",
+   "role_en": "Deputy Head"
   },
   {
    "org": "四川省中试研发有限公司",
    "org_en": "Sichuan Pilot-Scale R&D Co., Ltd.",
-   "role": "专家库专家"
+   "role": "专家库专家",
+   "role_en": "Expert Panel Member"
   },
   {
    "org": "科普中国",
    "org_en": "Science Popularization China",
-   "role": "专家"
+   "role": "专家",
+   "role_en": "Expert"
   },
   {
    "org": "Engineering for Life（苏州智能先进研究院）",
    "org_en": "Engineering for Life / Suzhou Institute of Intelligent Advanced Research",
-   "role": "科学顾问"
+   "role": "科学顾问",
+   "role_en": "Scientific Advisor"
   }
  ],
  "training": {
@@ -172,28 +208,32 @@
    "title_en": "Chengdu University researchers publish in Nano Energy, redefining the relationship between implantable devices and the host",
    "title_zh": "我校教师与合作者在 Nano Energy 发文，重新定义植入式医疗器件与宿主关系",
    "outlet": "成都大学新闻网（成大要闻）",
-   "url": "https://news.cdu.edu.cn/cdyw/839.htm"
+   "url": "https://news.cdu.edu.cn/cdyw/839.htm",
+   "outlet_en": "Chengdu University News"
   },
   {
    "year": "2026",
    "title_en": "How three \"Challenge Cup\" national-final projects were built",
    "title_zh": "国赛项目如何炼成？——成都大学三个“挑战杯”项目的突围密码",
    "outlet": "教育在线（四川站）",
-   "url": "https://sichuan.eol.cn/scgd/202612/t20261217_2808293.shtml"
+   "url": "https://sichuan.eol.cn/scgd/202612/t20261217_2808293.shtml",
+   "outlet_en": "eol.cn (Sichuan)"
   },
   {
    "year": "2026",
    "title_en": "Chengdu University wins awards in the 15th \"Challenge Cup\" national finals",
    "title_zh": "我校在第十五届“挑战杯”国赛主体赛中获奖",
    "outlet": "成都大学新闻网",
-   "url": "https://news.cdu.edu.cn/info/1002/49969.htm"
+   "url": "https://news.cdu.edu.cn/info/1002/49969.htm",
+   "outlet_en": "Chengdu University News"
   },
   {
    "year": "2022",
    "title_en": "Dr. Hu Xulin appointed to the youth editorial board of an international journal",
    "title_zh": "成大附院骨科胡旭麟博士获聘为国际知名期刊青年编委会委员",
    "outlet": "健康界",
-   "url": "https://www.cn-healthcare.com/articlewm/20220419/content-1341148.html"
+   "url": "https://www.cn-healthcare.com/articlewm/20220419/content-1341148.html",
+   "outlet_en": "CN-Healthcare"
   }
  ],
  "talks": []
