@@ -7,6 +7,7 @@ Source of truth is data/*.json. Hand-edit the JSON, run this, commit.
 The biweekly monitor job updates the JSON and calls this script.
 """
 import hashlib
+import html
 import json
 import os
 import re
@@ -93,7 +94,15 @@ def css_ver():
 
 
 def esc(s):
-    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+    """Escape for HTML.
+
+    Unescape first so the result is correct whether the data holds plain text
+    ('Materials & Design') or a stray entity from a scraped source
+    ('Materials &amp; Design'). Without this, entity-laden data gets escaped a
+    second time and the page shows a literal '&amp;'.
+    """
+    s = html.unescape(str(s or "")).replace("\xa0", " ")
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
 # ---------------------------------------------------------------- publications
@@ -133,7 +142,10 @@ def build_publications():
         out.append('  <div class="year-block">\n    <h3 class="year-title">%s</h3>\n'
                    '    <ol class="pub-list">\n' % y)
         for e in years[y]:
-            out.append('      <li>%s</li>\n' % e)
+            # esc(), not raw: the full list used to be inserted unescaped while the
+            # representative list was escaped, so the same citation rendered
+            # differently on the two lists (and differently again on the Chinese site).
+            out.append('      <li>%s</li>\n' % esc(e))
         out.append('    </ol>\n  </div>\n')
     out.append('</section>\n\n<p class="notice"><strong>*</strong> Corresponding author; '
                '<strong>#</strong> Equal contribution.</p>\n')

@@ -2,58 +2,170 @@
  "note": "Verified Chinese -> English renderings for names that recur on this site. RULE: check here FIRST. If a term is absent, find the official English name (organiser's own site, Ministry of Education English releases, the university's English pages, or the award certificate itself) before translating. Record every new term here so the site stays consistent. 'official' = taken from the body's own English name; 'translated' = no official English exists, literal rendering used.",
  "verified_on": "2026-12-19",
  "terms": [
-  {"zh": "成都大学", "en": "Chengdu University", "status": "official"},
-  {"zh": "成都大学临床医学院、附属医院", "en": "Clinical Medical College and Affiliated Hospital of Chengdu University", "status": "official"},
-  {"zh": "四川大学", "en": "Sichuan University", "status": "official"},
-  {"zh": "中国科学院大学", "en": "University of Chinese Academy of Sciences (UCAS)", "status": "official"},
-  {"zh": "生物治疗全国重点实验室", "en": "State Key Laboratory of Biotherapy", "status": "official"},
-
-  {"zh": "“挑战杯”中国大学生创业计划竞赛", "en": "\"Challenge Cup\" China College Students' Entrepreneurship Competition", "status": "official",
+  {
+   "zh": "成都大学",
+   "en": "Chengdu University",
+   "status": "official"
+  },
+  {
+   "zh": "成都大学临床医学院、附属医院",
+   "en": "Clinical Medical College and Affiliated Hospital of Chengdu University",
+   "status": "official"
+  },
+  {
+   "zh": "四川大学",
+   "en": "Sichuan University",
+   "status": "official"
+  },
+  {
+   "zh": "中国科学院大学",
+   "en": "University of Chinese Academy of Sciences (UCAS)",
+   "status": "official"
+  },
+  {
+   "zh": "生物治疗全国重点实验室",
+   "en": "State Key Laboratory of Biotherapy",
+   "status": "official"
+  },
+  {
+   "zh": "“挑战杯”中国大学生创业计划竞赛",
+   "en": "\"Challenge Cup\" China College Students' Entrepreneurship Competition",
+   "status": "official",
    "source": "tiaozhanbei.net (organising committee) 15th edition; the sibling competition is officially \"'Challenge Cup' National Undergraduate Extracurricular Academic Science and Technology Contest\" (english.shanghai.gov.cn). Award certificates have also used \"'Challenge Cup' National College Student Business Plan Competition\".",
-   "note": "Renamed over the years: 创业计划大赛 -> 中国大学生创业计划竞赛 (15th, 2026). Keep the edition number in the English."},
-  {"zh": "中国国际大学生创新大赛", "en": "China International College Students' Innovation Competition (CICSIC)", "status": "official",
+   "note": "Renamed over the years: 创业计划大赛 -> 中国大学生创业计划竞赛 (15th, 2026). Keep the edition number in the English."
+  },
+  {
+   "zh": "中国国际大学生创新大赛",
+   "en": "China International College Students' Innovation Competition (CICSIC)",
+   "status": "official",
    "source": "en.moe.gov.cn press release; cy.ncss.cn/en",
-   "note": "Sichuan provincial stage = 四川省国际大学生创新大赛, i.e. the Sichuan round of CICSIC."},
-  {"zh": "建行杯", "en": "\"CCB Cup\"", "status": "official",
+   "note": "Sichuan provincial stage = 四川省国际大学生创新大赛, i.e. the Sichuan round of CICSIC."
+  },
+  {
+   "zh": "建行杯",
+   "en": "\"CCB Cup\"",
+   "status": "official",
    "source": "China Construction Bank sponsor title, carried in the competition's own naming",
-   "note": "Sponsor prefix; keep it in quotes before the competition name."},
-  {"zh": "全国大学生基础医学创新研究暨实验设计论坛", "en": "National Forum for Undergraduates on Innovative Research and Experimental Design", "status": "official",
+   "note": "Sponsor prefix; keep it in quotes before the competition name."
+  },
+  {
+   "zh": "全国大学生基础医学创新研究暨实验设计论坛",
+   "en": "National Forum for Undergraduates on Innovative Research and Experimental Design",
+   "status": "official",
    "source": "Shanghai Jiao Tong University School of Medicine English site (9th edition)",
-   "note": "RENAMED: now 全国大学生医学创新大赛暨“一带一路”国际竞赛 = National Medical Innovation Competition for College Students. The 10th edition (2024) was held at Sun Yat-sen University and co-branded with the 2024 Belt and Road International Undergraduate Forum on Innovative Design in Basic Medical Research."},
-  {"zh": "全国大学生生命科学竞赛", "en": "National College Student Life Science Competition", "status": "official",
+   "note": "RENAMED: now 全国大学生医学创新大赛暨“一带一路”国际竞赛 = National Medical Innovation Competition for College Students. The 10th edition (2024) was held at Sun Yat-sen University and co-branded with the 2024 Belt and Road International Undergraduate Forum on Innovative Design in Basic Medical Research."
+  },
+  {
+   "zh": "全国大学生生命科学竞赛",
+   "en": "National College Student Life Science Competition",
+   "status": "official",
    "source": "culsc.cn; EuropePMC",
-   "note": "Abbreviated CULSC. 科学探究类 = \"Scientific Exploration\" track."},
-  {"zh": "大学生创新训练计划", "en": "Undergraduate Innovation Training Program", "status": "official",
-   "note": "National (国家级) / Provincial (省级) / University (校级) levels."},
-
-  {"zh": "中国生物材料学会", "en": "Chinese Society for Biomaterials (CSBM)", "status": "official",
+   "note": "Abbreviated CULSC. 科学探究类 = \"Scientific Exploration\" track."
+  },
+  {
+   "zh": "大学生创新训练计划",
+   "en": "Undergraduate Innovation Training Program",
+   "status": "official",
+   "note": "National (国家级) / Provincial (省级) / University (校级) levels."
+  },
+  {
+   "zh": "中国生物材料学会",
+   "en": "Chinese Society for Biomaterials (CSBM)",
+   "status": "official",
    "source": "csbm.org.cn charter: “英文名称为CHINESE SOCIETY FOR BIOMATERIALS，缩写为CSBM”",
-   "note": "Faculty pages write 中国生物材料协会 — the registered name is 学会 (Society), not 协会 (Association)."},
-  {"zh": "中国机械工程学会", "en": "Chinese Mechanical Engineering Society (CMES)", "status": "official",
+   "note": "Faculty pages write 中国生物材料协会 — the registered name is 学会 (Society), not 协会 (Association)."
+  },
+  {
+   "zh": "中国机械工程学会",
+   "en": "Chinese Mechanical Engineering Society (CMES)",
+   "status": "official",
    "source": "cmes.org/english",
-   "note": "The branch's registered name is 生物制造工程分会 (Bio-Manufacturing Engineering Branch) — faculty pages shorten it to 生物制造分会."},
-  {"zh": "中国医药生物技术协会", "en": "China Medicinal Biotechnology Association (CMBA)", "status": "official",
-   "source": "cmba.org.cn; Baidu Baike citing the association's charter"},
-  {"zh": "中华医学会", "en": "Chinese Medical Association (CMA)", "status": "official"},
-  {"zh": "中国医师协会", "en": "Chinese Medical Doctor Association (CMDA)", "status": "official"},
-  {"zh": "中华医学会组织修复与再生分会", "en": "Tissue Repair and Regeneration Branch, Chinese Medical Association", "status": "official",
-   "source": "English abstracts in CMA journals render the branch as \"Tissue Repair and Regeneration Branch\""},
-  {"zh": "中国医师协会神经修复学专业委员会", "en": "Neural Repair Committee, Chinese Medical Doctor Association", "status": "official"},
-  {"zh": "四川省医师协会", "en": "Sichuan Medical Doctor Association", "status": "translated",
-   "note": "No English name published on scysxh.org; literal rendering following the CMDA pattern."},
-  {"zh": "四川省中试研发有限公司", "en": "Sichuan Pilot-Scale R&D Co., Ltd.", "status": "translated"},
-  {"zh": "科普中国", "en": "Science Popularization China", "status": "official",
-   "source": "China Association for Science and Technology programme"},
-  {"zh": "苏州智能先进研究院 / Engineering for Life", "en": "Suzhou Institute of Intelligent Advanced Research / Engineering for Life", "status": "official",
-   "note": "The brand is already English: \"Engineering for Life\"."},
-
-  {"zh": "四川省自然科学基金", "en": "Sichuan Natural Science Foundation", "status": "official"},
-  {"zh": "国家自然科学基金青年科学基金项目", "en": "National Natural Science Foundation of China (Young Scientists Fund)", "status": "official"},
-  {"zh": "中央引导地方科技发展资金项目", "en": "Central Government-Guided Local Science and Technology Development Project", "status": "official"},
-  {"zh": "四川省卫生健康委员会", "en": "Sichuan Provincial Health Commission", "status": "official"},
-  {"zh": "四川省医学会", "en": "Sichuan Medical Association", "status": "official"},
-  {"zh": "成都市卫生健康委员会", "en": "Chengdu Municipal Health Commission", "status": "official"},
-
-  {"zh": "成都市创伤骨科研究所", "en": "Chengdu Trauma and Orthopaedic Research Institute", "status": "translated"}
+   "note": "The branch's registered name is 生物制造工程分会 (Bio-Manufacturing Engineering Branch) — faculty pages shorten it to 生物制造分会."
+  },
+  {
+   "zh": "中国医药生物技术协会",
+   "en": "China Medicinal Biotechnology Association (CMBA)",
+   "status": "official",
+   "source": "cmba.org.cn; Baidu Baike citing the association's charter"
+  },
+  {
+   "zh": "中华医学会",
+   "en": "Chinese Medical Association (CMA)",
+   "status": "official"
+  },
+  {
+   "zh": "中国医师协会",
+   "en": "Chinese Medical Doctor Association (CMDA)",
+   "status": "official"
+  },
+  {
+   "zh": "中华医学会组织修复与再生分会",
+   "en": "Tissue Repair and Regeneration Branch, Chinese Medical Association",
+   "status": "official",
+   "source": "English abstracts in CMA journals render the branch as \"Tissue Repair and Regeneration Branch\""
+  },
+  {
+   "zh": "中国医师协会神经修复学专业委员会",
+   "en": "Neural Repair Committee, Chinese Medical Doctor Association",
+   "status": "official"
+  },
+  {
+   "zh": "四川省医师协会",
+   "en": "Sichuan Medical Doctor Association",
+   "status": "translated",
+   "note": "No English name published on scysxh.org; literal rendering following the CMDA pattern."
+  },
+  {
+   "zh": "四川省中试研发有限公司",
+   "en": "Sichuan Pilot-Scale R&D Co., Ltd.",
+   "status": "translated"
+  },
+  {
+   "zh": "科普中国",
+   "en": "Science Popularization China",
+   "status": "official",
+   "source": "China Association for Science and Technology programme"
+  },
+  {
+   "zh": "苏州智能先进研究院 / Engineering for Life",
+   "en": "Suzhou Institute of Intelligent Advanced Research / Engineering for Life",
+   "status": "official",
+   "note": "The brand is already English: \"Engineering for Life\"."
+  },
+  {
+   "zh": "四川省自然科学基金",
+   "en": "Sichuan Natural Science Foundation",
+   "status": "official"
+  },
+  {
+   "zh": "国家自然科学基金青年科学基金项目",
+   "en": "National Natural Science Foundation of China (Young Scientists Fund)",
+   "status": "official"
+  },
+  {
+   "zh": "中央引导地方科技发展资金项目",
+   "en": "Central Government-Guided Local Science and Technology Development Project",
+   "status": "official"
+  },
+  {
+   "zh": "四川省卫生健康委员会",
+   "en": "Sichuan Provincial Health Commission",
+   "status": "official"
+  },
+  {
+   "zh": "四川省医学会",
+   "en": "Sichuan Medical Association",
+   "status": "official"
+  },
+  {
+   "zh": "成都市卫生健康委员会",
+   "en": "Chengdu Municipal Health Commission",
+   "status": "official"
+  },
+  {
+   "zh": "成都市创伤骨科研究所",
+   "en": "Chengdu Trauma and Orthopaedic Research Institute",
+   "status": "translated"
+  }
  ]
 }
