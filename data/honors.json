@@ -1,0 +1,82 @@
+{
+ "source": "Chengdu University faculty profiles (临床医学院 med.cdu.edu.cn/info/1027/2135.htm; 基础医学院 yhxy.cdu.edu.cn/info/1143/9384.htm), Chengdu University news (news.cdu.edu.cn), 四川省医学会, 教育在线. Verified 2026-12-19.",
+ "awards": [
+  {
+   "year": "2026",
+   "title_zh": "第十五届“挑战杯”中国大学生创业计划竞赛 · 国赛主体赛三等奖",
+   "title_en": "15th \"Challenge Cup\" China College Students' Entrepreneurship Competition — National Third Prize",
+   "work": "《宫育麒祥——可降解微创植入支架重启生育微生态》",
+   "role": "指导教师（与彭琪）",
+   "members": ["王玉玲", "刘佳宇", "蓝乙轩", "杨凯文", "陈颖蓥", "周吉欣", "陈登凯", "李静雯"]
+  },
+  {
+   "year": "2026",
+   "title_zh": "2026年成都大学大学生创新训练计划孵化培育项目立项（2项）",
+   "title_en": "2026 Chengdu University Undergraduate Innovation Training Program (2 projects)",
+   "work": "《宫育麒祥——可降解支架重启生育微生态》；《基于PLLA-TMC-GA形状记忆支架的4D打印与微创植入》",
+   "role": "指导教师"
+  },
+  {
+   "year": "2025",
+   "title_zh": "“建行杯”四川省国际大学生创新大赛（2025）铜奖",
+   "title_en": "\"CCB Cup\" Sichuan International College Students' Innovation Competition (2025) — Bronze Award",
+   "role": "指导教师"
+  },
+  {
+   "year": "2025",
+   "title_zh": "省级大学生创新训练计划立项",
+   "title_en": "Sichuan Provincial Undergraduate Innovation Training Program",
+   "role": "指导教师"
+  },
+  {
+   "year": "2024",
+   "title_zh": "“建行杯”四川省国际大学生创新大赛（2024）铜奖",
+   "title_en": "\"CCB Cup\" Sichuan International College Students' Innovation Competition (2024) — Bronze Award",
+   "role": "指导教师"
+  },
+  {
+   "year": "2023",
+   "title_zh": "国家级大学生创新训练计划立项",
+   "title_en": "National Undergraduate Innovation Training Program",
+   "role": "第一指导教师"
+  },
+  {
+   "year": "—",
+   "title_zh": "第十届全国大学生基础医学创新研究暨实验设计论坛 · 国赛铜奖",
+   "title_en": "10th National Forum on Basic Medical Innovation and Experimental Design — National Bronze Award",
+   "role": "指导教师"
+  },
+  {
+   "year": "—",
+   "title_zh": "第十届全国大学生生命科学竞赛（科学探究类）· 全国一等奖",
+   "title_en": "10th National Life Science Competition (Scientific Inquiry Track) — National First Prize",
+   "role": "指导教师"
+  }
+ ],
+ "editorial": [
+  {"journal": "Bio-Design and Manufacturing", "role": "青年学术编辑", "role_en": "Early-Career Academic Editor", "note": "SCI 1区, IF 7.9"},
+  {"journal": "Exploration", "role": "青年编委", "role_en": "Young Editorial Board Member", "note": "新锐1区, IF 30.4"},
+  {"journal": "Cell Proliferation", "role": "编委", "role_en": "Editorial Board Member", "note": "SCI 1区, IF 7.6"},
+  {"journal": "Chinese Chemical Letters", "role": "青年编委", "role_en": "Young Editorial Board Member", "note": "SCI 1区, IF 9.5"},
+  {"journal": "International Journal of Bioprinting", "role": "青年编委", "role_en": "Young Editorial Board Member", "note": "SCI 2区, IF 5.0"},
+  {"journal": "View", "role": "青年编委", "role_en": "Young Editorial Board Member", "note": "新锐2区, IF 8.1"},
+  {"journal": "Biomaterials Translational", "role": "青年编委", "role_en": "Young Editorial Board Member", "note": ""},
+  {"journal": "Bio Integration", "role": "青年编委", "role_en": "Young Editorial Board Member", "note": ""},
+  {"journal": "BME Horizon", "role": "青年编委", "role_en": "Young Editorial Board Member", "note": ""}
+ ],
+ "service": [
+  {"org": "中国机械工程学会生物制造分会", "org_en": "Biomanufacturing Branch, Chinese Mechanical Engineering Society", "role": "委员"},
+  {"org": "中国生物材料协会临床试验研究分会", "org_en": "Clinical Trial Research Branch, Chinese Society for Biomaterials", "role": "委员"},
+  {"org": "中国医药生物技术协会3D打印技术分会", "org_en": "3D Printing Technology Branch, China Medicinal Biotech Association", "role": "委员"},
+  {"org": "中华医学会组织修复与再生分会（第三届颌面部修复与牙再生学组）", "org_en": "Chinese Medical Association, Tissue Repair and Regeneration Branch", "role": "委员"},
+  {"org": "中国医师协会神经修复学专业委员会（第三届椎间盘功能修复重建学组）", "org_en": "Chinese Medical Doctor Association, Neural Repair Committee", "role": "成员"},
+  {"org": "四川省医师协会骨科科技创新学组", "org_en": "Sichuan Medical Doctor Association, Orthopaedics Sci-Tech Innovation Group", "role": "副组长"},
+  {"org": "四川省中试研发有限公司", "org_en": "Sichuan Pilot-Scale R&D Co., Ltd.", "role": "专家库专家"},
+  {"org": "科普中国", "org_en": "Science Popularization China", "role": "专家"},
+  {"org": "Engineering for Life（苏州智能先进研究院）", "org_en": "Engineering for Life / Suzhou Institute of Intelligent Advanced Research", "role": "科学顾问"}
+ ],
+ "training": {
+  "zh": "联合培养博士、硕士研究生十余人，培养本科生二十余人。",
+  "en": "Co-supervised more than ten doctoral and master's students, and mentored more than twenty undergraduate students."
+ }
+}

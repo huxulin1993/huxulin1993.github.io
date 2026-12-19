@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Regenerate the data-driven pages of huxulin1993.github.io.
+
+    python3 tools/build.py            # regenerate publications/patents/honors + nav
+
+Source of truth is data/*.json. Hand-edit the JSON, run this, commit.
+The biweekly monitor job updates the JSON and calls this script.
+"""
+import json
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+
+NAV = [
+    ("index.html", "Home"),
+    ("about.html", "About"),
+    ("research.html", "Research"),
+    ("projects.html", "Projects"),
+    ("publications.html", "Publications"),
+    ("patents.html", "Patents"),
+    ("honors.html", "Honors"),
+    ("contact.html", "Contact"),
+]
+
+FOOTER = """<footer class="footer">
+  <div class="container">
+    <div>&copy; Xulin Hu. Academic profile website prepared from user-provided materials.</div>
+    <div>This draft is designed for revision and direct deployment as a static site.</div>
+  </div>
+</footer>
+
+</body>
+</html>
+"""
+
+
+def nav_html(active):
+    lines = "".join(
+        '<a href="%s"%s>%s</a>\n' % (href, ' class="active"' if href == active else ' class=""', label)
+        for href, label in NAV
+    )
+    return ('<header class="site-header">\n'
+            '  <div class="container header-inner">\n'
+            '    <div class="brand">\n'
+            '      <a href="index.html">\n'
+            '        <div class="name">Xulin Hu</div>\n'
+            '        <div class="sub">%s</div>\n'
+            '      </a>\n'
+            '    </div>\n'
+            '    <nav class="nav" aria-label="Primary">\n'
+            '      %s    </nav>\n'
+            '  </div>\n'
+            '</header>\n' % (SUB.get(active, "Academic Website"), lines))
+
+
+SUB = {
+    "index.html": "Academic Website",
+    "about.html": "Academic Website",
+    "research.html": "Scholar Profile",
+    "projects.html": "Scholar Profile",
+    "publications.html": "Scholar Profile",
+    "patents.html": "Scholar Profile",
+    "honors.html": "Scholar Profile",
+    "contact.html": "Scholar Profile",
+}
+
+
+def page(title, active, body, description=None):
+    meta = ('  <meta name="description" content="%s" />\n' % description) if description else ""
+    return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n'
+            '  <meta charset="UTF-8" />\n'
+            '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n'
+            '  <title>%s</title>\n%s'
+            '  <link rel="stylesheet" href="styles.css" />\n'
+            '</head>\n<body>\n\n%s\n<main class="container">\n%s</main>\n\n%s'
+            % (title, meta, nav_html(active), body, FOOTER))
+
+
+def esc(s):
+    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+
+
+# ---------------------------------------------------------------- publications
+def build_publications():
+    d = json.load(open(os.path.join(DATA, "publications.json"), encoding="utf-8"))
+    years = d["years"]
+    out = ['<h1>Publications</h1>\n']
+    out.append('<section class="section">\n  <h2>Selected Publications</h2>\n'
+               '  <p class="section-intro">A selection of recent representative papers. '
+               'The full publication list follows below.</p>\n')
+    for c in d["selected"]:
+        out.append('  <div class="pub-card">%s</div>\n' % c)
+    out.append('</section>\n')
+
+    total = sum(len(v) for v in years.values())
+    out.append('<section class="section">\n  <h2>Full Publication List</h2>\n'
+               '  <p class="section-intro">%d entries, grouped by year. '
+               'Most recent first.</p>\n' % total)
+    for y in sorted(years, key=lambda x: -int(x)):
+        out.append('  <div class="year-block">\n    <h3 class="year-title">%s</h3>\n'
+                   '    <ol class="pub-list">\n' % y)
+        for e in years[y]:
+            out.append('      <li>%s</li>\n' % e)
+        out.append('    </ol>\n  </div>\n')
+    out.append('</section>\n\n<p class="notice"><strong>*</strong> Corresponding author; '
+               '<strong>#</strong> Equal contribution.</p>\n')
+    return page("Publications | Xulin Hu", "publications.html", "".join(out),
+                "Publications of Xulin Hu, Associate Professor at Chengdu University.")
+
+
+# --------------------------------------------------------------------- patents
+def build_patents():
+    d = json.load(open(os.path.join(DATA, "patents.json"), encoding="utf-8"))
+    ps = sorted(d["patents"], key=lambda p: p["filing_date"], reverse=True)
+    out = ['<h1>Patents</h1>\n<section class="section">\n'
+           '  <p class="section-intro">Chinese invention patents listing Xulin Hu as an inventor. '
+           'Source: Google Patents (inventor search), verified %s.</p>\n'
+           '  <div class="grid-2">\n' % d.get("verified", "2026-12")
+           ]
+    for p in ps:
+        granted = "Granted" in p.get("status", "")
+        out.append(
+            '    <article class="card project-card">\n'
+            '      <div class="project-meta">\n'
+            '        <span class="badge">%s</span>\n'
+            '        <span class="badge">%s</span>\n'
+            '      </div>\n'
+            '      <h4>%s</h4>\n'
+            '      <p class="muted">%s</p>\n'
+            '      <p><strong>%s</strong></p>\n'
+            '      <p class="muted">Inventors: %s</p>\n'
+            '      <p class="muted">Filed %s &middot; Published %s%s</p>\n'
+            '    </article>\n'
+            % (p["number"], "Granted" if granted else "Application",
+               esc(p["title_en"]), esc(p["title_zh"]), esc(p["assignee"]),
+               esc("、".join(p["inventors"])), p["filing_date"], p["publication_date"],
+               (" &middot; Granted " + p["grant_date"]) if p.get("grant_date") else "")
+        )
+    out.append('  </div>\n</section>\n\n'
+               '<p class="notice">%s</p>\n' % esc(d.get("note", "")))
+    return page("Patents | Xulin Hu", "patents.html", "".join(out),
+                "Patents of Xulin Hu, Chengdu University.")
+
+
+# ---------------------------------------------------------------------- honors
+def build_honors():
+    d = json.load(open(os.path.join(DATA, "honors.json"), encoding="utf-8"))
+    out = ['<h1>Honors &amp; Service</h1>\n']
+
+    out.append('<section class="section">\n  <h2>Awards &amp; Honors</h2>\n'
+               '  <p class="section-intro">Awards earned by student teams under his supervision, '
+               'and honours held.</p>\n  <div class="grid-2">\n')
+    for a in d["awards"]:
+        meta = [a.get("year"), a.get("role")]
+        out.append('    <article class="card project-card">\n      <div class="project-meta">\n')
+        for m in meta:
+            if m and m != "—":
+                out.append('        <span class="badge">%s</span>\n' % esc(m))
+        out.append('      </div>\n      <h4>%s</h4>\n' % esc(a["title_en"]))
+        out.append('      <p class="muted">%s</p>\n' % esc(a["title_zh"]))
+        if a.get("work"):
+            out.append('      <p>%s</p>\n' % esc(a["work"]))
+        if a.get("members"):
+            out.append('      <p class="muted">Members: %s</p>\n' % esc("、".join(a["members"])))
+        out.append('    </article>\n')
+    out.append('  </div>\n</section>\n')
+
+    out.append('<section class="section">\n  <h2>Editorial Roles</h2>\n'
+               '  <p class="section-intro">Editorial and early-career editorial board service.</p>\n'
+               '  <div class="card panel">\n    <ul class="list-clean">\n')
+    for e in d["editorial"]:
+        note = (" &mdash; " + esc(e["note"])) if e.get("note") else ""
+        out.append('      <li><strong>%s</strong> &middot; %s%s</li>\n'
+                   % (esc(e["journal"]), esc(e["role"]), note))
+    out.append('    </ul>\n  </div>\n</section>\n')
+
+    out.append('<section class="section">\n  <h2>Professional Service</h2>\n'
+               '  <p class="section-intro">Society committees and advisory appointments.</p>\n'
+               '  <div class="card panel">\n    <ul class="list-clean">\n')
+    for s in d["service"]:
+        out.append('      <li><strong>%s</strong> &middot; %s</li>\n' % (esc(s["org"]), esc(s["role"])))
+    out.append('    </ul>\n  </div>\n</section>\n')
+
+    t = d["training"]
+    out.append('<section class="section">\n  <h2>Student Training</h2>\n'
+               '  <div class="card panel">\n    <p>%s</p>\n    <p class="muted">%s</p>\n'
+               '  </div>\n</section>\n' % (esc(t["zh"]), esc(t["en"])))
+
+    return page("Honors & Service | Xulin Hu", "honors.html", "".join(out),
+                "Honors, editorial roles and professional service of Xulin Hu.")
+
+
+# ------------------------------------------------------------------- nav patch
+def patch_nav():
+    changed = []
+    for href, _ in NAV:
+        p = os.path.join(ROOT, href)
+        if not os.path.exists(p):
+            continue
+        src = open(p, encoding="utf-8").read()
+        m = re.search(r'<header class="site-header">.*?</header>\n', src, re.S)
+        if not m:
+            continue
+        new = src[:m.start()] + nav_html(href) + src[m.end():]
+        if new != src:
+            open(p, "w", encoding="utf-8").write(new)
+            changed.append(href)
+    return changed
+
+
+if __name__ == "__main__":
+    open(os.path.join(ROOT, "publications.html"), "w", encoding="utf-8").write(build_publications())
+    open(os.path.join(ROOT, "patents.html"), "w", encoding="utf-8").write(build_patents())
+    open(os.path.join(ROOT, "honors.html"), "w", encoding="utf-8").write(build_honors())
+    print("generated: publications.html, patents.html, honors.html")
+    print("nav patched in:", ", ".join(patch_nav()))

@@ -72,6 +72,11 @@ img{max-width:100%;display:block}
 .pub-list{margin:0;padding-left:1.25rem}
 .pub-list li{margin:0 0 12px}
 .pub-list .index{color:var(--muted);font-weight:700}
+.pub-card{
+  padding:18px 22px;margin:18px 0;background:#f7f8fa;
+  border-left:4px solid var(--primary);border-radius:var(--radius-sm);
+  line-height:1.6;
+}
 .year-block{margin-top:22px}
 .year-title{position:sticky;top:74px;background:var(--bg);padding:8px 0 6px;margin:0 0 8px;color:var(--primary);font-size:1.4rem}
 .project-card{padding:22px}

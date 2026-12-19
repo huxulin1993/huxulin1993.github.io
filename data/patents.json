@@ -1,0 +1,117 @@
+{
+ "source": "Google Patents (inventor search: 胡旭麟). Verified 2026-12-19.",
+ "note": "Legal status is as reported by Google Patents and may lag behind CNIPA. 10 records retrieved; Google Patents reports 12 results, the remainder being grant-stage duplicates of the same applications.",
+ "patents": [
+  {
+   "number": "CN122031391A",
+   "title_zh": "一种磷脂酰丝氨酸修饰的EGCG脂质体、制备方法及其在抗骨感染中的应用",
+   "title_en": "Phosphatidylserine-modified EGCG liposome, preparation method and application in anti-bone-infection",
+   "assignee": "成都大学附属医院（成都市创伤骨科研究所）",
+   "filing_date": "2026-01-14",
+   "publication_date": "2026-05-15",
+   "status": "Pending",
+   "inventors": ["胡旭麟"],
+   "note": "Sole inventor"
+  },
+  {
+   "number": "CN121971716A",
+   "title_zh": "一种防治宫腔粘连的可降解微创植入装置",
+   "title_en": "A biodegradable minimally invasive implantable device for preventing and treating intrauterine adhesion",
+   "assignee": "成都大学附属医院（成都市创伤骨科研究所）",
+   "filing_date": "2025-12-12",
+   "publication_date": "2026-05-05",
+   "status": "Pending",
+   "inventors": ["胡旭麟", "雍鑫", "朱慧莉", "钱志勇", "邬浩明", "陈渝"],
+   "note": "First inventor; spiral PLLA-TMC-GA shape-memory stent"
+  },
+  {
+   "number": "CN121130162A",
+   "title_zh": "一种骨修复用纳米复合材料及其制备方法、应用",
+   "title_en": "A nanocomposite material for bone repair, its preparation method and application",
+   "assignee": "四川大学",
+   "filing_date": "2025-10-15",
+   "publication_date": "2025-12-16",
+   "status": "Pending",
+   "inventors": ["钱志勇", "苏巧", "罗天荥", "胡旭麟", "杨惠"],
+   "note": ""
+  },
+  {
+   "number": "CN120346229A",
+   "title_zh": "一种茶多酚-镁缓释粒子的制备方法及应用",
+   "title_en": "Preparation method and application of tea polyphenol-magnesium slow-release particles",
+   "assignee": "河南科技大学",
+   "filing_date": "2025-04-22",
+   "publication_date": "2025-07-22",
+   "status": "Pending",
+   "inventors": ["贺剑", "乔靓", "张相春", "胡旭麟", "张春雨", "李三强"],
+   "note": ""
+  },
+  {
+   "number": "CN121445947A",
+   "title_zh": "PLLA-TMC-GA聚合物的新应用、载PHA的PLLA-TMC-GA微球及其微球支架和制备方法",
+   "title_en": "New application of PLLA-TMC-GA polymer, PHA-loaded PLLA-TMC-GA microspheres, microsphere scaffolds and preparation method",
+   "assignee": "成都大学附属医院（成都市创伤骨科研究所）",
+   "filing_date": "2024-08-01",
+   "publication_date": "2026-02-03",
+   "status": "Pending",
+   "inventors": ["胡旭麟", "李开南", "杨舒皓", "贺剑"],
+   "note": "First inventor"
+  },
+  {
+   "number": "CN118949117A",
+   "title_zh": "一种聚多巴胺多酚纳米基水凝胶的制备方法及应用",
+   "title_en": "Preparation method and application of a polydopamine polyphenol nano-based hydrogel",
+   "assignee": "成都大学",
+   "filing_date": "2024-08-01",
+   "publication_date": "2024-11-15",
+   "status": "Pending",
+   "inventors": ["董志红", "王椿", "胡旭麟", "王书崎", "李宇"],
+   "note": ""
+  },
+  {
+   "number": "CN117159731A",
+   "title_zh": "一种茶多酚镁纳米粒子及其制备方法和应用",
+   "title_en": "Tea polyphenol magnesium nanoparticles, preparation method and application",
+   "assignee": "河南科技大学",
+   "filing_date": "2023-09-12",
+   "publication_date": "2023-12-05",
+   "status": "Pending",
+   "inventors": ["贺剑", "张相春", "乔靓", "胡旭麟"],
+   "note": ""
+  },
+  {
+   "number": "CN113999539B",
+   "title_zh": "具有CT影像学效果的3D打印复合材料及其制备方法和运用",
+   "title_en": "3D printing composite material with CT imaging effect, preparation method and application",
+   "assignee": "李开南（个人）",
+   "filing_date": "2021-10-22",
+   "publication_date": "2022-09-09",
+   "grant_date": "2022-09-09",
+   "status": "Granted (Expired - Fee Related)",
+   "inventors": ["李开南", "李虎", "龙涛", "胡旭麟"],
+   "note": "Granted patent"
+  },
+  {
+   "number": "CN114159621A",
+   "title_zh": "骨修复材料及其制备方法和用途",
+   "title_en": "Bone repair material, its preparation method and use",
+   "assignee": "华东数字医学工程研究院",
+   "filing_date": "2021-12-03",
+   "publication_date": "2022-03-11",
+   "status": "Ceased",
+   "inventors": ["林志东", "牛维", "胡旭麟", "龙小燕"],
+   "note": ""
+  },
+  {
+   "number": "CN112843332A",
+   "title_zh": "骨修复材料及其制备方法和应用",
+   "title_en": "Bone repair material, its preparation method and application",
+   "assignee": "华东数字医学工程研究院",
+   "filing_date": "2020-11-04",
+   "publication_date": "2021-05-28",
+   "status": "Granted",
+   "inventors": ["林志东", "胡旭麟", "龙小燕", "牛维"],
+   "note": "Granted patent"
+  }
+ ]
+}
