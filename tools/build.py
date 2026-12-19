@@ -366,8 +366,12 @@ def patch_index():
     highly = sum(1 for r in meta if (r.get("cited") or 0) >= 100)
     nbe = sum(1 for r in meta if "Nature Biomedical Engineering" in (r.get("journal") or ""))
     projects = len(json.load(open(os.path.join(DATA, "projects.json"), encoding="utf-8")))
+    # NOTE: .container and .stats are deliberately on SEPARATE elements. Combined on
+    # one element, .stats' margin shorthand overwrites .container's `margin:0 auto` and
+    # the row renders flush left. Keeping them apart means an old cached stylesheet
+    # still renders correctly.
     stats = (
-        '    <div class="container stats">\n'
+        '    <div class="container">\n      <div class="stats">\n'
         '      <div class="card stat"><div class="stat-num">%d</div>'
         '<div class="stat-label">Nature Biomedical Engineering<br>(accepted %s)</div></div>\n'
         '      <div class="card stat"><div class="stat-num">%d</div>'
@@ -376,7 +380,7 @@ def patch_index():
         '<div class="stat-label">Highly Cited Papers</div></div>\n'
         '      <div class="card stat"><div class="stat-num">%d</div>'
         '<div class="stat-label">Funded Projects<br>as PI</div></div>\n'
-        '    </div>' % (nbe, (sel[1]["year"] if len(sel) > 1 else ""), total, highly, projects))
+        '      </div>\n    </div>' % (nbe, (sel[1]["year"] if len(sel) > 1 else ""), total, highly, projects))
     src = re.sub(r"<!-- STATS:START -->.*?<!-- STATS:END -->",
                  lambda m: "<!-- STATS:START -->\n" + stats + "\n    <!-- STATS:END -->",
                  src, flags=re.S)
