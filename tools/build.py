@@ -83,15 +83,32 @@ def esc(s):
 
 
 # ---------------------------------------------------------------- publications
+def load_selected():
+    p = os.path.join(DATA, "selected.json")
+    if not os.path.exists(p):
+        return []
+    return json.load(open(p, encoding="utf-8"))["selected"]
+
+
+def selected_ol(indent="        "):
+    """Render the five Selected Publications as list items (no IF annotations)."""
+    lines = [indent + "<ol class=\"pub-list\">"]
+    for r in load_selected():
+        note = (" <em>(%s)</em>" % esc(r["note"])) if r.get("note") else ""
+        lines.append(indent + "  <li>%s%s</li>" % (esc(r["text"]), note))
+    lines.append(indent + "</ol>")
+    return "\n".join(lines)
+
+
 def build_publications():
     d = json.load(open(os.path.join(DATA, "publications.json"), encoding="utf-8"))
     years = d["years"]
     out = ['<h1>Publications</h1>\n']
     out.append('<section class="section">\n  <h2>Selected Publications</h2>\n'
-               '  <p class="section-intro">A selection of recent representative papers. '
-               'The full publication list follows below.</p>\n')
-    for c in d["selected"]:
-        out.append('  <div class="pub-card">%s</div>\n' % c)
+               '  <p class="section-intro">Five representative papers where Xulin Hu is '
+               'first, co-first or corresponding author, ranked by journal impact factor. '
+               'The full list follows below.</p>\n')
+    out.append(selected_ol("  ") + "\n")
     out.append('</section>\n')
 
     total = sum(len(v) for v in years.values())
@@ -258,10 +275,48 @@ def patch_nav():
     return changed
 
 
+def patch_index():
+    """Fill the SELECTED and STATS markers in index.html so the front page tracks
+    the same data as the publications page."""
+    p = os.path.join(ROOT, "index.html")
+    src = open(p, encoding="utf-8").read()
+    if "SELECTED:START" not in src or "STATS:START" not in src:
+        return False
+    sel = load_selected()
+    src = re.sub(r"(<!-- SELECTED:START -->).*?(<!-- SELECTED:END -->)",
+                 lambda m: m.group(1) + "\n" + selected_ol("        ") + "\n        " + m.group(2),
+                 src, flags=re.S)
+
+    pubs = json.load(open(os.path.join(DATA, "publications.json"), encoding="utf-8"))
+    total = sum(len(v) for v in pubs["years"].values())
+    meta = json.load(open(os.path.join(DATA, "paper_meta.json"), encoding="utf-8")) \
+        if os.path.exists(os.path.join(DATA, "paper_meta.json")) else []
+    highly = sum(1 for r in meta if (r.get("cited") or 0) >= 100)
+    nbe = sum(1 for r in meta if "Nature Biomedical Engineering" in (r.get("journal") or ""))
+    projects = len(json.load(open(os.path.join(DATA, "projects.json"), encoding="utf-8")))
+    stats = (
+        '    <div class="container stats">\n'
+        '      <div class="card stat"><div class="stat-num">%d</div>'
+        '<div class="stat-label">Nature Biomedical Engineering<br>(accepted %s)</div></div>\n'
+        '      <div class="card stat"><div class="stat-num">%d</div>'
+        '<div class="stat-label">Journal Papers</div></div>\n'
+        '      <div class="card stat"><div class="stat-num">%d</div>'
+        '<div class="stat-label">Highly Cited Papers</div></div>\n'
+        '      <div class="card stat"><div class="stat-num">%d</div>'
+        '<div class="stat-label">Funded Projects<br>as PI</div></div>\n'
+        '    </div>' % (nbe, (sel[1]["year"] if len(sel) > 1 else ""), total, highly, projects))
+    src = re.sub(r"<!-- STATS:START -->.*?<!-- STATS:END -->",
+                 lambda m: "<!-- STATS:START -->\n" + stats + "\n    <!-- STATS:END -->",
+                 src, flags=re.S)
+    open(p, "w", encoding="utf-8").write(src)
+    return True
+
+
 if __name__ == "__main__":
     open(os.path.join(ROOT, "publications.html"), "w", encoding="utf-8").write(build_publications())
     open(os.path.join(ROOT, "patents.html"), "w", encoding="utf-8").write(build_patents())
     open(os.path.join(ROOT, "honors.html"), "w", encoding="utf-8").write(build_honors())
     open(os.path.join(ROOT, "projects.html"), "w", encoding="utf-8").write(build_projects())
     print("generated: publications.html, patents.html, honors.html, projects.html")
+    print("index.html patched:", patch_index())
     print("nav patched in:", ", ".join(patch_nav()))
