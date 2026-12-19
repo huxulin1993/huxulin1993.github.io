@@ -234,6 +234,17 @@
    "outlet": "健康界",
    "url": "https://www.cn-healthcare.com/articlewm/20220419/content-1341148.html",
    "outlet_en": "CN-Healthcare"
+  },
+  {
+   "year": "2026",
+   "outlet": "美国科学促进会 EurekAlert!",
+   "title_en": "A shape-shifting scaffold that fights infection and rebuilds bone",
+   "title_zh": "一种能对抗感染、重建骨骼的“形变”支架",
+   "url": "https://sciencesources.eurekalert.org/news-releases/1118731",
+   "date": "2026-03-04",
+   "note_en": "American Association for the Advancement of Science (AAAS) news release on the Burns & Trauma paper (10.1093/burnst/tkaf072).",
+   "note_zh": "美国科学促进会（AAAS）就 Burns & Trauma 论文（DOI 10.1093/burnst/tkaf072）发布的新闻稿。",
+   "outlet_en": "EurekAlert! (American Association for the Advancement of Science)"
   }
  ],
  "talks": []
