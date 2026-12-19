@@ -5,7 +5,7 @@
    "year": "2026",
    "title_zh": "第十五届“挑战杯”中国大学生创业计划竞赛 · 国赛主体赛三等奖",
    "title_en": "15th \"Challenge Cup\" China College Students' Entrepreneurship Competition — National Third Prize",
-   "work": "《宫育麒祥——可降解微创植入支架重启生育微生态》",
+   "work": "《宫育麒祥——可降解微创植入支架重启生育微生态》 / \"Gongyu Qixiang\" — a biodegradable minimally invasive implant for restoring the reproductive microecology",
    "role": "指导教师（与彭琪）",
    "members": [
     "王玉玲",
@@ -28,7 +28,7 @@
   {
    "year": "2025",
    "title_zh": "“建行杯”四川省国际大学生创新大赛（2025）铜奖",
-   "title_en": "\"CCB Cup\" Sichuan International College Students' Innovation Competition (2025) — Bronze Award",
+   "title_en": "\"CCB Cup\" Sichuan International College Students' Innovation Competition (Sichuan round of CICSIC), 2025 — Bronze Award",
    "role": "指导教师"
   },
   {
@@ -40,7 +40,7 @@
   {
    "year": "2024",
    "title_zh": "“建行杯”四川省国际大学生创新大赛（2024）铜奖",
-   "title_en": "\"CCB Cup\" Sichuan International College Students' Innovation Competition (2024) — Bronze Award",
+   "title_en": "\"CCB Cup\" Sichuan International College Students' Innovation Competition (Sichuan round of CICSIC), 2024 — Bronze Award",
    "role": "指导教师"
   },
   {
@@ -50,15 +50,16 @@
    "role": "第一指导教师"
   },
   {
-   "year": "—",
+   "year": "2024",
    "title_zh": "第十届全国大学生基础医学创新研究暨实验设计论坛 · 国赛铜奖",
-   "title_en": "10th National Forum on Basic Medical Innovation and Experimental Design — National Bronze Award",
-   "role": "指导教师"
+   "title_en": "10th National Forum for Undergraduates on Innovative Research and Experimental Design — National Bronze Award",
+   "role": "指导教师",
+   "note": "Held at Sun Yat-sen University, 22-25 Aug 2024. The competition has since been renamed the National Medical Innovation Competition for College Students."
   },
   {
    "year": "—",
    "title_zh": "第十届全国大学生生命科学竞赛（科学探究类）· 全国一等奖",
-   "title_en": "10th National Life Science Competition (Scientific Inquiry Track) — National First Prize",
+   "title_en": "National College Student Life Science Competition (Scientific Exploration) — National First Prize",
    "role": "指导教师"
   }
  ],
@@ -121,33 +122,38 @@
  "service": [
   {
    "org": "中国机械工程学会生物制造分会",
-   "org_en": "Biomanufacturing Branch, Chinese Mechanical Engineering Society",
-   "role": "委员"
+   "org_en": "Bio-Manufacturing Engineering Branch, Chinese Mechanical Engineering Society",
+   "role": "委员",
+   "note": "Registered branch name is 生物制造工程分会; faculty pages shorten it to 生物制造分会."
   },
   {
    "org": "中国生物材料协会临床试验研究分会",
-   "org_en": "Clinical Trial Research Branch, Chinese Society for Biomaterials",
-   "role": "委员"
+   "org_en": "Clinical Trial Research Branch, Chinese Society for Biomaterials (CSBM)",
+   "role": "委员",
+   "note": "Registered society name is 中国生物材料学会 (Society), not 协会 (Association)."
   },
   {
    "org": "中国医药生物技术协会3D打印技术分会",
-   "org_en": "3D Printing Technology Branch, China Medicinal Biotech Association",
-   "role": "委员"
+   "org_en": "3D Printing Technology Branch, China Medicinal Biotechnology Association (CMBA)",
+   "role": "委员",
+   "note": "Registered association name is 中国医药生物技术协会 (CMBA)."
   },
   {
    "org": "中华医学会组织修复与再生分会（第三届颌面部修复与牙再生学组）",
-   "org_en": "Chinese Medical Association, Tissue Repair and Regeneration Branch",
-   "role": "委员"
+   "org_en": "Maxillofacial Repair and Dental Regeneration Group (3rd term), Tissue Repair and Regeneration Branch, Chinese Medical Association",
+   "role": "委员",
+   "note": "Branch rendered officially as \"Tissue Repair and Regeneration Branch\"."
   },
   {
    "org": "中国医师协会神经修复学专业委员会（第三届椎间盘功能修复重建学组）",
-   "org_en": "Chinese Medical Doctor Association, Neural Repair Committee",
+   "org_en": "Intervertebral Disc Functional Repair and Reconstruction Group (3rd term), Neural Repair Committee, Chinese Medical Doctor Association",
    "role": "成员"
   },
   {
    "org": "四川省医师协会骨科科技创新学组",
-   "org_en": "Sichuan Medical Doctor Association, Orthopaedics Sci-Tech Innovation Group",
-   "role": "副组长"
+   "org_en": "Orthopaedics Science and Technology Innovation Group, Sichuan Medical Doctor Association",
+   "role": "副组长",
+   "note": "No official English name published; literal rendering."
   },
   {
    "org": "四川省中试研发有限公司",

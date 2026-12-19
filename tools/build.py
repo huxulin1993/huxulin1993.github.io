@@ -183,6 +183,8 @@ def build_honors():
             out.append('      <p>%s</p>\n' % esc(a["work"]))
         if a.get("members"):
             out.append('      <p class="muted">Members: %s</p>\n' % esc("、".join(a["members"])))
+        if a.get("note"):
+            out.append('      <p class="muted">%s</p>\n' % esc(a["note"]))
         out.append('    </article>\n')
     out.append('  </div>\n</section>\n')
 
@@ -199,7 +201,10 @@ def build_honors():
                '  <p class="section-intro">Society committees and advisory appointments.</p>\n'
                '  <div class="card panel">\n    <ul class="list-clean">\n')
     for s in d["service"]:
-        out.append('      <li><strong>%s</strong> &middot; %s</li>\n' % (esc(s["org"]), esc(s["role"])))
+        line = '      <li><strong>%s</strong> &middot; %s' % (esc(s["org_en"] or s["org"]), esc(s["role"]))
+        line += ' <span class="muted">(%s)</span>' % esc(s["org"]) if s.get("org_en") else ''
+        line += '</li>\n'
+        out.append(line)
     out.append('    </ul>\n  </div>\n</section>\n')
 
     if d.get("media"):
