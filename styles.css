@@ -52,7 +52,7 @@ img{max-width:100%;display:block}
 .lead{font-size:1.04rem;color:#334155;max-width:68ch}
 .meta-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .meta-pill{padding:9px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.94rem}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
 .stat{padding:20px}
 .stat-num{font-size:1.9rem;font-weight:800;color:var(--primary)}
 .stat-label{color:var(--muted);font-size:.95rem}
