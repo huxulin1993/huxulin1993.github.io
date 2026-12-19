@@ -245,14 +245,6 @@
    "note_en": "American Association for the Advancement of Science (AAAS) news release on the Burns & Trauma paper (10.1093/burnst/tkaf072).",
    "note_zh": "美国科学促进会（AAAS）就 Burns & Trauma 论文（DOI 10.1093/burnst/tkaf072）发布的新闻稿。",
    "outlet_en": "EurekAlert! (American Association for the Advancement of Science)"
-  },
-  {
-   "year": "2026",
-   "title_zh": "【自检】自动化链路测试",
-   "title_en": "[SELFTEST] automation pipeline probe",
-   "outlet": "自检",
-   "outlet_en": "Selftest",
-   "url": "https://example.invalid/selftest-probe"
   }
  ],
  "talks": []
