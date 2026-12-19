@@ -104,9 +104,9 @@ def build_publications():
     d = json.load(open(os.path.join(DATA, "publications.json"), encoding="utf-8"))
     years = d["years"]
     out = ['<h1>Publications</h1>\n']
-    out.append('<section class="section">\n  <h2>Selected Publications</h2>\n'
-               '  <p class="section-intro">Five representative papers where Xulin Hu is '
-               'first, co-first or corresponding author, ranked by journal impact factor. '
+    out.append('<section class="section">\n  <h2>Representative Publications</h2>\n'
+               '  <p class="section-intro">Five representative papers where Xulin Hu '
+               'is first, co-first or corresponding author, ranked by journal impact factor. '
                'The full list follows below.</p>\n')
     out.append(selected_ol("  ") + "\n")
     out.append('</section>\n')
@@ -282,6 +282,45 @@ def patch_nav():
     return changed
 
 
+def patch_about():
+    """Fill the SERVICE / EDITORIAL / count markers in about.html from data, so the
+    About page cannot drift out of sync with the Honors page."""
+    p = os.path.join(ROOT, "about.html")
+    src = open(p, encoding="utf-8").read()
+    if "SERVICE:START" not in src:
+        return False
+    h = json.load(open(os.path.join(DATA, "honors.json"), encoding="utf-8"))
+
+    service = "\n".join(
+        '            <li>%s, %s</li>' % (esc(s.get("role_en") or s.get("role") or ""),
+                                          esc(s.get("org_en") or s["org"]))
+        for s in h.get("service", []))
+    src = re.sub(r"(<!-- SERVICE:START -->).*?(<!-- SERVICE:END -->)",
+                 lambda m: m.group(1) + "\n" + service + "\n          " + m.group(2),
+                 src, flags=re.S)
+
+    # Editorial roles only -- research achievements belong elsewhere and were previously
+    # glued onto this panel, which made the section unreadable.
+    ed = [e for e in h.get("editorial", [])]
+    ed_html = ("\n            <p>Serves on the editorial board or early-career editorial board "
+               "of the following journals.</p>\n            <ul class=\"list-clean\">\n"
+               + "\n".join('              <li><strong>%s</strong> &middot; %s</li>'
+                            % (esc(e["journal"]), esc(e.get("role_en") or e.get("role") or ""))
+                            for e in ed)
+               + "\n            </ul>\n            <p><a href=\"honors.html\">Full honours "
+                 "and service record &rarr;</a></p>\n          ")
+    src = re.sub(r"(<!-- EDITORIAL:START -->).*?(<!-- EDITORIAL:END -->)",
+                 lambda m: m.group(1) + ed_html + m.group(2), src, flags=re.S)
+
+    pubs = json.load(open(os.path.join(DATA, "publications.json"), encoding="utf-8"))
+    total = sum(len(v) for v in pubs["years"].values())
+    projects = len(json.load(open(os.path.join(DATA, "projects.json"), encoding="utf-8")))
+    src = re.sub(r"<!-- PUBS_COUNT -->.*?<!-- /PUBS_COUNT -->", "%d" % total, src, flags=re.S)
+    src = re.sub(r"<!-- PROJ_COUNT -->.*?<!-- /PROJ_COUNT -->", "%d" % projects, src, flags=re.S)
+    open(p, "w", encoding="utf-8").write(src)
+    return True
+
+
 def patch_index():
     """Fill the SELECTED and STATS markers in index.html so the front page tracks
     the same data as the publications page."""
@@ -326,6 +365,7 @@ if __name__ == "__main__":
     open(os.path.join(ROOT, "projects.html"), "w", encoding="utf-8").write(build_projects())
     print("generated: publications.html, patents.html, honors.html, projects.html")
     print("index.html patched:", patch_index())
+    print("about.html patched:", patch_about())
 
     # The site is English-only. Chinese belongs in data/*.json (it is the source of
     # truth and stays verifiable), never in the rendered pages. Fail loudly if it leaks.
