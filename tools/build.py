@@ -144,6 +144,25 @@ def build_patents():
                 "Patents of Xulin Hu, Chengdu University.")
 
 
+# -------------------------------------------------------------------- projects
+def build_projects():
+    d = json.load(open(os.path.join(DATA, "projects.json"), encoding="utf-8"))
+    out = ['<h1>Funded Projects</h1>\n<section class="section">\n'
+           '  <p class="section-intro">Externally funded projects led by Xulin Hu as '
+           'principal investigator.</p>\n  <div class="grid-2">\n']
+    for pr in sorted(d, key=lambda x: (-int(x.get("year") or 0), x.get("title") or "")):
+        out.append('    <article class="card project-card">\n      <div class="project-meta">\n')
+        for b in (pr.get("year"), pr.get("role")):
+            if b:
+                out.append('        <span class="badge">%s</span>\n' % esc(b))
+        out.append('      </div>\n      <h4>%s</h4>\n      <p>%s</p>\n'
+                   '      <p class="muted">%s</p>\n    </article>\n'
+                   % (esc(pr.get("title") or ""), esc(pr.get("desc") or ""), esc(pr.get("grant") or "")))
+    out.append('  </div>\n</section>\n')
+    return page("Projects | Xulin Hu", "projects.html", "".join(out),
+                "Funded projects of Xulin Hu, Chengdu University.")
+
+
 # ---------------------------------------------------------------------- honors
 def build_honors():
     d = json.load(open(os.path.join(DATA, "honors.json"), encoding="utf-8"))
@@ -183,6 +202,30 @@ def build_honors():
         out.append('      <li><strong>%s</strong> &middot; %s</li>\n' % (esc(s["org"]), esc(s["role"])))
     out.append('    </ul>\n  </div>\n</section>\n')
 
+    if d.get("media"):
+        out.append('<section class="section">\n  <h2>Media Coverage</h2>\n'
+                   '  <p class="section-intro">Press and university news items covering this work.</p>\n'
+                   '  <div class="grid-2">\n')
+        for m in sorted(d["media"], key=lambda x: -int(x.get("year") or 0)):
+            out.append('    <article class="card project-card">\n      <div class="project-meta">\n'
+                       '        <span class="badge">%s</span>\n        <span class="badge">%s</span>\n'
+                       '      </div>\n      <h4>%s</h4>\n      <p class="muted">%s</p>\n'
+                       '      <p><a href="%s">%s</a></p>\n    </article>\n'
+                       % (esc(m.get("year") or ""), esc(m.get("outlet") or ""),
+                          esc(m.get("title_en") or ""), esc(m.get("title_zh") or ""),
+                          esc(m.get("url") or "#"), esc(m.get("outlet") or "link")))
+        out.append('  </div>\n</section>\n')
+
+    if d.get("talks"):
+        out.append('<section class="section">\n  <h2>Invited Talks</h2>\n'
+                   '  <div class="card panel">\n    <ul class="list-clean">\n')
+        for tk in d["talks"]:
+            out.append('      <li><strong>%s</strong> &middot; %s%s</li>\n'
+                       % (esc(tk.get("title_en") or tk.get("title_zh") or ""),
+                          esc(tk.get("venue") or ""),
+                          (" &mdash; " + esc(tk.get("year") or "")) if tk.get("year") else ""))
+        out.append('    </ul>\n  </div>\n</section>\n')
+
     t = d["training"]
     out.append('<section class="section">\n  <h2>Student Training</h2>\n'
                '  <div class="card panel">\n    <p>%s</p>\n    <p class="muted">%s</p>\n'
@@ -214,5 +257,6 @@ if __name__ == "__main__":
     open(os.path.join(ROOT, "publications.html"), "w", encoding="utf-8").write(build_publications())
     open(os.path.join(ROOT, "patents.html"), "w", encoding="utf-8").write(build_patents())
     open(os.path.join(ROOT, "honors.html"), "w", encoding="utf-8").write(build_honors())
-    print("generated: publications.html, patents.html, honors.html")
+    open(os.path.join(ROOT, "projects.html"), "w", encoding="utf-8").write(build_projects())
+    print("generated: publications.html, patents.html, honors.html, projects.html")
     print("nav patched in:", ", ".join(patch_nav()))
