@@ -10,7 +10,9 @@
    "filing_date": "2026-01-14",
    "publication_date": "2026-05-15",
    "status": "Pending",
-   "inventors": ["胡旭麟"],
+   "inventors": [
+    "胡旭麟"
+   ],
    "note": "Sole inventor"
   },
   {
@@ -21,7 +23,14 @@
    "filing_date": "2025-12-12",
    "publication_date": "2026-05-05",
    "status": "Pending",
-   "inventors": ["胡旭麟", "雍鑫", "朱慧莉", "钱志勇", "邬浩明", "陈渝"],
+   "inventors": [
+    "胡旭麟",
+    "雍鑫",
+    "朱慧莉",
+    "钱志勇",
+    "邬浩明",
+    "陈渝"
+   ],
    "note": "First inventor; spiral PLLA-TMC-GA shape-memory stent"
   },
   {
@@ -32,8 +41,28 @@
    "filing_date": "2025-10-15",
    "publication_date": "2025-12-16",
    "status": "Pending",
-   "inventors": ["钱志勇", "苏巧", "罗天荥", "胡旭麟", "杨惠"],
+   "inventors": [
+    "钱志勇",
+    "苏巧",
+    "罗天荥",
+    "胡旭麟",
+    "杨惠"
+   ],
    "note": ""
+  },
+  {
+   "number": "CN120420503B",
+   "title_zh": "一种椎间盘髓核支架及其制备方法",
+   "title_en": "Intervertebral disc nucleus pulposus scaffold and its preparation method",
+   "assignee": "成都大学附属医院（成都市创伤骨科研究所）",
+   "filing_date": "2025-05-15",
+   "publication_date": "2026-03-20",
+   "grant_date": "2026-03-20",
+   "status": "Granted (Active)",
+   "inventors": [
+    "胡旭麟"
+   ],
+   "note": "First inventor; application CN120420503A published 2025-08-05; granted 2026-03-20"
   },
   {
    "number": "CN120346229A",
@@ -43,7 +72,14 @@
    "filing_date": "2025-04-22",
    "publication_date": "2025-07-22",
    "status": "Pending",
-   "inventors": ["贺剑", "乔靓", "张相春", "胡旭麟", "张春雨", "李三强"],
+   "inventors": [
+    "贺剑",
+    "乔靓",
+    "张相春",
+    "胡旭麟",
+    "张春雨",
+    "李三强"
+   ],
    "note": ""
   },
   {
@@ -54,7 +90,12 @@
    "filing_date": "2024-08-01",
    "publication_date": "2026-02-03",
    "status": "Pending",
-   "inventors": ["胡旭麟", "李开南", "杨舒皓", "贺剑"],
+   "inventors": [
+    "胡旭麟",
+    "李开南",
+    "杨舒皓",
+    "贺剑"
+   ],
    "note": "First inventor"
   },
   {
@@ -65,7 +106,13 @@
    "filing_date": "2024-08-01",
    "publication_date": "2024-11-15",
    "status": "Pending",
-   "inventors": ["董志红", "王椿", "胡旭麟", "王书崎", "李宇"],
+   "inventors": [
+    "董志红",
+    "王椿",
+    "胡旭麟",
+    "王书崎",
+    "李宇"
+   ],
    "note": ""
   },
   {
@@ -76,8 +123,46 @@
    "filing_date": "2023-09-12",
    "publication_date": "2023-12-05",
    "status": "Pending",
-   "inventors": ["贺剑", "张相春", "乔靓", "胡旭麟"],
+   "inventors": [
+    "贺剑",
+    "张相春",
+    "乔靓",
+    "胡旭麟"
+   ],
    "note": ""
+  },
+  {
+   "number": "CN114159621A",
+   "title_zh": "骨修复材料及其制备方法和用途",
+   "title_en": "Bone repair material, its preparation method and use",
+   "assignee": "华东数字医学工程研究院",
+   "filing_date": "2021-12-03",
+   "publication_date": "2022-03-11",
+   "status": "Ceased",
+   "inventors": [
+    "林志东",
+    "牛维",
+    "胡旭麟",
+    "龙小燕"
+   ],
+   "note": ""
+  },
+  {
+   "number": "CN216456090U",
+   "title_zh": "一种基于光触发活性氧敏感的具备肿瘤细胞膜靶向的纳米药物载体",
+   "title_en": "A light-triggered ROS-sensitive nano-drug carrier with tumour cell membrane targeting",
+   "assignee": "成都大学",
+   "filing_date": "2021-11-01",
+   "publication_date": "2022-05-10",
+   "grant_date": "2022-05-10",
+   "status": "Granted (Expired - Fee Related)",
+   "inventors": [
+    "魏枭",
+    "王晶",
+    "王爔锐",
+    "胡旭麟"
+   ],
+   "note": "Utility model"
   },
   {
    "number": "CN113999539B",
@@ -88,19 +173,13 @@
    "publication_date": "2022-09-09",
    "grant_date": "2022-09-09",
    "status": "Granted (Expired - Fee Related)",
-   "inventors": ["李开南", "李虎", "龙涛", "胡旭麟"],
+   "inventors": [
+    "李开南",
+    "李虎",
+    "龙涛",
+    "胡旭麟"
+   ],
    "note": "Granted patent"
-  },
-  {
-   "number": "CN114159621A",
-   "title_zh": "骨修复材料及其制备方法和用途",
-   "title_en": "Bone repair material, its preparation method and use",
-   "assignee": "华东数字医学工程研究院",
-   "filing_date": "2021-12-03",
-   "publication_date": "2022-03-11",
-   "status": "Ceased",
-   "inventors": ["林志东", "牛维", "胡旭麟", "龙小燕"],
-   "note": ""
   },
   {
    "number": "CN112843332A",
@@ -110,7 +189,12 @@
    "filing_date": "2020-11-04",
    "publication_date": "2021-05-28",
    "status": "Granted",
-   "inventors": ["林志东", "胡旭麟", "龙小燕", "牛维"],
+   "inventors": [
+    "林志东",
+    "胡旭麟",
+    "龙小燕",
+    "牛维"
+   ],
    "note": "Granted patent"
   }
  ]
