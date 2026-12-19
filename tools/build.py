@@ -6,6 +6,7 @@
 Source of truth is data/*.json. Hand-edit the JSON, run this, commit.
 The biweekly monitor job updates the JSON and calls this script.
 """
+import hashlib
 import json
 import os
 import re
@@ -73,9 +74,17 @@ def page(title, active, body, description=None):
             '  <meta charset="UTF-8" />\n'
             '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n'
             '  <title>%s</title>\n%s'
-            '  <link rel="stylesheet" href="styles.css" />\n'
+            '  <link rel="stylesheet" href="styles.css?v=%s" />\n'
             '</head>\n<body>\n\n%s\n<main class="container">\n%s</main>\n\n%s'
-            % (title, meta, nav_html(active), body, FOOTER))
+            % (title, meta, css_ver(), nav_html(active), body, FOOTER))
+
+
+def css_ver():
+    """Short hash of styles.css. Appended to the <link> so a CSS change busts the
+    browser cache (and the GitHub Pages CDN, which serves max-age=600) without the
+    reader needing a hard refresh."""
+    h = hashlib.md5(open(os.path.join(ROOT, "styles.css"), "rb").read()).hexdigest()[:8]
+    return h
 
 
 def esc(s):
@@ -265,6 +274,23 @@ def build_projects():
 
 
 # ------------------------------------------------------------------- nav patch
+def patch_css_link():
+    """Point every page's stylesheet link at the current styles.css version."""
+    v = css_ver()
+    changed = []
+    for f in ("index.html", "about.html", "research.html", "projects.html",
+              "publications.html", "patents.html", "honors.html", "contact.html"):
+        p = os.path.join(ROOT, f)
+        if not os.path.exists(p):
+            continue
+        src = open(p, encoding="utf-8").read()
+        new = re.sub(r'href="styles\.css(?:\?v=[0-9a-f]+)?"', 'href="styles.css?v=%s"' % v, src)
+        if new != src:
+            open(p, "w", encoding="utf-8").write(new)
+            changed.append(f)
+    return changed
+
+
 def patch_nav():
     changed = []
     for href, _ in NAV:
@@ -381,3 +407,4 @@ if __name__ == "__main__":
             leaks.append("%s (%d chars, e.g. %s)" % (f, len(found), "".join(found[:8])))
     print("CJK leak check:", "clean" if not leaks else "FOUND -> " + "; ".join(leaks))
     print("nav patched in:", ", ".join(patch_nav()))
+    print("css link versioned in:", ", ".join(patch_css_link()))
