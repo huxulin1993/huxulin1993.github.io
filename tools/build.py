@@ -381,6 +381,8 @@ def patch_index():
         '      <div class="card stat"><div class="stat-num">%d</div>'
         '<div class="stat-label">Funded Projects<br>as PI</div></div>\n'
         '      </div>\n    </div>' % (nbe, (sel[1]["year"] if len(sel) > 1 else ""), total, highly, projects))
+    src = re.sub(r"<!-- PUBS_COUNT -->.*?<!-- /PUBS_COUNT -->", "%d" % total, src, flags=re.S)
+    src = re.sub(r"<!-- PROJ_COUNT -->.*?<!-- /PROJ_COUNT -->", "%d" % projects, src, flags=re.S)
     src = re.sub(r"<!-- STATS:START -->.*?<!-- STATS:END -->",
                  lambda m: "<!-- STATS:START -->\n" + stats + "\n    <!-- STATS:END -->",
                  src, flags=re.S)
