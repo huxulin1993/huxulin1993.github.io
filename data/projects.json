@@ -4,48 +4,76 @@
   "role": "Principal Investigator",
   "title": "Sichuan Natural Science Foundation (General Program)",
   "desc": "Thermoresponsive Shape-Memory Filling Scaffolds for Sequential Immunomodulation–Osteogenesis Cascade Repair of Bone Defects",
-  "grant": "Grant No. 2026NSFSC0599"
+  "grant": "Grant No. 2026NSFSC0599",
+  "grant_no": "2026NSFSC0599",
+  "funder_zh": "四川省自然科学基金（面上项目）",
+  "title_zh": "热响应形状记忆填充支架用于骨缺损的免疫调控—成骨级联修复",
+  "title_zh_status": "translated-unverified"
  },
  {
   "year": "2024",
   "role": "Principal Investigator",
   "title": "National Natural Science Foundation of China (Young Scientists Fund)",
   "desc": "Construction of a 3D-Printed Shape-Memory PTG/TCP/CS@PS-EGCG Scaffold and Its Fundamental Study for Infectious Bone Defects",
-  "grant": "Grant No. 82402822"
+  "grant": "Grant No. 82402822",
+  "grant_no": "82402822",
+  "funder_zh": "国家自然科学基金青年科学基金项目",
+  "title_zh": "3D打印形状记忆 PTG/TCP/CS@PS-EGCG 支架及其用于感染性骨缺损的基础研究",
+  "title_zh_status": "translated-unverified"
  },
  {
   "year": "2024",
   "role": "Principal Investigator",
   "title": "Central Government-Guided Local Science and Technology Development Project",
   "desc": "Application-Oriented Fundamental Study of Cell Stress-Responsive Viscoelastic 3D-Printed Minimally Invasive Implantable Scaffolds for Irregular Bone Defects",
-  "grant": "Grant No. 2024ZYD0155"
+  "grant": "Grant No. 2024ZYD0155",
+  "grant_no": "2024ZYD0155",
+  "funder_zh": "中央引导地方科技发展资金项目",
+  "title_zh": "细胞应激响应黏弹性3D打印微创植入支架用于不规则骨缺损的应用基础研究",
+  "title_zh_status": "translated-unverified"
  },
  {
   "year": "2024",
   "role": "Principal Investigator",
   "title": "Youth Nursery Project, Sichuan Provincial Health Commission",
   "desc": "Application-Oriented Fundamental Study of 3D-Printed Multifunctional Biomimetic Scaffolds Loaded with TP-Mg Nanoparticles for Infectious Bone Defect Repair",
-  "grant": "Grant No. 24QNMP036"
+  "grant": "Grant No. 24QNMP036",
+  "grant_no": "24QNMP036",
+  "funder_zh": "四川省卫生健康委员会青年苗圃项目",
+  "title_zh": "载TP-Mg纳米粒子3D打印多功能仿生支架用于感染性骨缺损修复的应用基础研究",
+  "title_zh_status": "translated-unverified"
  },
  {
   "year": "2023",
   "role": "Principal Investigator",
   "title": "Sichuan Natural Science Foundation",
   "desc": "Construction of a Novel 3D-Printed Shape-Memory Polymer Composite Scaffold System and Its Fundamental Study for Infectious Bone Defects",
-  "grant": "Grant No. 23NSFSC5880"
+  "grant": "Grant No. 23NSFSC5880",
+  "grant_no": "23NSFSC5880",
+  "funder_zh": "四川省自然科学基金",
+  "title_zh": "新型3D打印形状记忆高分子复合支架体系及其用于感染性骨缺损的基础研究",
+  "title_zh_status": "translated-unverified"
  },
  {
   "year": "2024",
   "role": "Principal Investigator",
   "title": "Youth Medical Research Innovation Project, Sichuan Medical Association",
   "desc": "Application Study of a Fully Biodegradable Minimally Invasive Drug-Loaded Scaffold System for Infectious Bone Defects",
-  "grant": "Grant No. Q2024092"
+  "grant": "Grant No. Q2024092",
+  "grant_no": "Q2024092",
+  "funder_zh": "四川省医学会青年医学研究创新项目",
+  "title_zh": "全可降解微创植入式载药支架体系在感染性骨缺损中的应用研究",
+  "title_zh_status": "translated-unverified"
  },
  {
   "year": "2022",
   "role": "Principal Investigator",
   "title": "Chengdu Medical Research Project, Chengdu Municipal Health Commission",
   "desc": "Design and Osteogenic Evaluation of a PLLA-TMC/PTMC-GA-nHA Biomimetic Biodegradable Bone Repair Scaffold",
-  "grant": "Grant No. 2022004"
+  "grant": "Grant No. 2022004",
+  "grant_no": "2022004",
+  "funder_zh": "成都市卫生健康委员会医学科研课题",
+  "title_zh": "PLLA-TMC/PTMC-GA-nHA仿生可降解骨修复支架的设计及成骨性能的研究",
+  "title_zh_status": "official"
  }
 ]
