@@ -37,6 +37,9 @@ FOOTER = """<footer class="footer">
 """
 
 
+ZH_URL = "https://huxulin1993.github.io/zh/"
+
+
 def nav_html(active):
     lines = "".join(
         '<a href="%s"%s>%s</a>\n' % (href, ' class="active"' if href == active else ' class=""', label)
@@ -51,9 +54,11 @@ def nav_html(active):
             '      </a>\n'
             '    </div>\n'
             '    <nav class="nav" aria-label="Primary">\n'
-            '      %s    </nav>\n'
+            '      %s'
+            '      <a class="lang" href="%s" title="中文主页" lang="zh-CN">中文</a>\n'
+            '    </nav>\n'
             '  </div>\n'
-            '</header>\n' % (SUB.get(active, "Academic Website"), lines))
+            '</header>\n' % (SUB.get(active, "Academic Website"), lines, ZH_URL))
 
 
 SUB = {
@@ -401,14 +406,18 @@ if __name__ == "__main__":
 
     # The site is English-only. Chinese belongs in data/*.json (it is the source of
     # truth and stays verifiable), never in the rendered pages. Fail loudly if it leaks.
+    # The one intended exception is the language switcher, whose label is Chinese on
+    # purpose -- strip that element before scanning.
     cjk = re.compile(r"[\u4e00-\u9fff]")
+    switcher = re.compile(r'<a class="lang".*?</a>', re.S)
     leaks = []
     for f in ("index.html", "about.html", "research.html", "projects.html",
               "publications.html", "patents.html", "honors.html", "contact.html"):
         path = os.path.join(ROOT, f)
         if not os.path.exists(path):
             continue
-        found = cjk.findall(open(path, encoding="utf-8").read())
+        body = switcher.sub("", open(path, encoding="utf-8").read())
+        found = cjk.findall(body)
         if found:
             leaks.append("%s (%d chars, e.g. %s)" % (f, len(found), "".join(found[:8])))
     print("CJK leak check:", "clean" if not leaks else "FOUND -> " + "; ".join(leaks))

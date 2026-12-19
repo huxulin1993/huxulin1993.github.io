@@ -39,6 +39,8 @@ img{max-width:100%;display:block}
 .nav{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
 .nav a{padding:8px 10px;border-radius:999px;color:var(--muted);font-weight:600}
 .nav a.active,.nav a:hover{background:var(--accent);color:var(--primary)}
+.nav a.lang{margin-left:6px;border:1px solid var(--border);color:var(--primary);font-weight:600}
+.nav a.lang:hover{background:var(--accent)}
 .hero{padding:54px 0 18px}
 .hero-grid{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:center}
 .card{
